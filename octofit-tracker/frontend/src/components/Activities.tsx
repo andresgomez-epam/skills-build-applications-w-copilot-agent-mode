@@ -1,11 +1,14 @@
+import { useCallback } from 'react';
 import { CapabilityCard } from './CapabilityCard.js';
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 
 type Activity = { type: string; minutes: number; points: number };
 type ActivityResponse = { activities: Activity[] };
 
 export default function Activities() {
-  const { data, loading, error } = useApiData<ActivityResponse>('/api/activities');
+  const load = useCallback(() => getJson<ActivityResponse>('/api/activities'), []);
+  const { data, loading, error } = useApiData<ActivityResponse>(load);
 
   return <>
     <CapabilityCard title="Activities" description="Track student activity minutes and points." />

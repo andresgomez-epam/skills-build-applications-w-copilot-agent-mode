@@ -1,5 +1,7 @@
+import { useCallback } from 'react';
 import { CapabilityCard } from './CapabilityCard.js';
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 
 type Workout = { title: string; reason: string; minutes?: number; difficulty?: string };
 type WorkoutResponse = { suggestions: Workout[] };
@@ -7,7 +9,8 @@ type WorkoutResponse = { suggestions: Workout[] };
 export default function Workouts() {
   const userEmail = 'mona@example.com';
   const path = `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`;
-  const { data, loading, error } = useApiData<WorkoutResponse>(path);
+  const load = useCallback(() => getJson<WorkoutResponse>(path), [path]);
+  const { data, loading, error } = useApiData<WorkoutResponse>(load);
 
   return <>
     <CapabilityCard title="Workout suggestions" description="Recommend workouts from activity patterns." />

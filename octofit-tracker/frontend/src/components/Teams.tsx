@@ -1,11 +1,14 @@
+import { useCallback } from 'react';
 import { CapabilityCard } from './CapabilityCard.js';
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 
 type Team = { name: string; mascot?: string; members: string[] };
 type TeamResponse = { teams: Team[] };
 
 export default function Teams() {
-  const { data, loading, error } = useApiData<TeamResponse>('/api/teams');
+  const load = useCallback(() => getJson<TeamResponse>('/api/teams'), []);
+  const { data, loading, error } = useApiData<TeamResponse>(load);
 
   return <>
     <CapabilityCard title="Teams" description="Manage teams and members." />
