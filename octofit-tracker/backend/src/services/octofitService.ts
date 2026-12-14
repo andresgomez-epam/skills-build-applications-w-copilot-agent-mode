@@ -42,6 +42,9 @@ export async function createActivity(input: unknown) {
   if (!user || !team) {
     throw inputError('User or team not found');
   }
+  if (user.team?.toString() !== team._id.toString()) {
+    throw inputError('User does not belong to team');
+  }
 
   return Activity.create({
     user: user._id,
