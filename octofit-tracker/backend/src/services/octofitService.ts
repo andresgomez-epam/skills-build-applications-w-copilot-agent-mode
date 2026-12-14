@@ -90,7 +90,7 @@ export async function createTeam(input: unknown) {
     throw inputError('Team member not found');
   }
 
-  const memberIds = users.map((user) => user!._id);
+  const memberIds = Array.from(new Set(users.map((user) => user!._id.toString())));
   const team = await Team.create({
     name: name.trim(),
     mascot: mascot.trim(),
